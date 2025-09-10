@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeProperties | Find Your Dream Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav li {
+            position: relative;
+            margin: 0 15px;
+        }
+        
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 180px;
+            display: none;
+            z-index: 10;
+        }
+        
+        nav li:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown li {
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            margin-right: 10px;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1973&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px 0 0 6px;
+            font-size: 16px;
+        }
+        
+        .search-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Properties Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            margin: 5px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .property-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .property-content {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .property-address {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--light-gray);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .property-feature {
+            display: flex;
+            align-items: center;
+        }
+        
+        .property-feature i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .wishlist-btn:hover, .wishlist-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .property-img-container {
+            position: relative;
+        }
+        
+        /* Property type indicator */
+        .property-type {
+            position: absolute;
+            top: 15px;
+            right: 60px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Agents Section */
+        .agents-section {
+            background: var(--light);
+            padding: 80px 0;
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .agent-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .agent-img-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .agent-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            margin: 25px auto;
+            display: block;
+        }
+        
+        .agent-content {
+            padding: 20px;
+        }
+        
+        .agent-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .agent-role {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .agent-contact {
+            margin: 15px 0;
+        }
+        
+        .agent-fee {
+            background: var(--light);
+            padding: 10px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .agent-fee span {
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .agent-social {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .agent-social a {
+            width: 36px;
+            height: 36px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .agent-social a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Contact Form */
+        .contact-section {
+            background: white;
+            padding: 80px 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            min-height: 120px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 28px;
+            color: var(--dark);
+        }
+        
+        .auth-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .auth-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .auth-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .auth-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .auth-options a {
+            color: var(--primary);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--light-gray);
+        }
+        
+        .divider span {
+            background: white;
+            position: relative;
+            padding: 0 15px;
+            color: var(--gray);
+        }
+        
+        .google-auth {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .google-auth:hover {
+            background: #f5f5f5;
+        }
+        
+        .google-auth i {
+            margin-right: 10px;
+            color: #DB4437;
+            font-size: 18px;
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+            padding: 40px 0;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Chat Bot Styles */
+        .chat-bot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+        
+        .chat-bot-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .chat-bot-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        .chat-bot-btn i {
+            font-size: 24px;
+        }
+        
+        .chat-bot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+        
+        .chat-bot-window.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-header h3 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .chat-close {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: #f1f5f9;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 20px;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .chat-input button {
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                border-radius: 6px;
+                margin-bottom: 10px;
+            }
+            
+            .search-btn {
+                border-radius: 6px;
+                padding: 12px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .property-features {
+                flex-wrap: wrap;
+            }
+            
+            .property-feature {
+                width: 50%;
+                margin-bottom: 10px;
+            }
+            
+            .chat-bot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .chat-bot-window {
+                width: 300px;
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .property-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .properties-grid, .agents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 0 15px;
+            }
+            
+            .chat-bot-container {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-bot-window {
+                width: 280px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                PrimeProperties
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li>
+                        <a href="#" onclick="showPage('properties')">Properties <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="#" onclick="showPage('properties')">Apartments for Sale</a></li>
+                            <li><a href="#" onclick="showPage('properties')">Houses for Sale</a></li>
+                            <li><a href="#" onclick="showPage('properties')">Commercial Properties</a></li>
+                            <li><a href="#" onclick="showPage('properties')">Land</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showPage('apartments')">Apartments <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="#" onclick="showPage('apartments')">Studio Apartments</a></li>
+                            <li><a href="#" onclick="showPage('apartments')">1-Bedroom Apartments</a></li>
+                            <li><a href="#" onclick="showPage('apartments')">2-Bedroom Apartments</a></li>
+                            <li><a href="#" onclick="showPage('apartments')">Luxury Apartments</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#agents" onclick="showPage('home')">Find an Agent</a></li>
+                    <li><a href="#" onclick="showPage('about')">About</a></li>
+                    <li><a href="#contact" onclick="showPage('home')">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Find Your Dream Home</h1>
+                <p>Discover the perfect property for sale or rent from our extensive collection</p>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Enter state, city, or address...">
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties -->
+        <section class="container">
+            <div class="section-title">
+                <h2>Featured Properties</h2>
+                <p>Explore our handpicked selection of premium properties</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">For Sale</button>
+                <button class="filter-btn">For Rent</button>
+                <button class="filter-btn">Apartments</button>
+                <button class="filter-btn">Houses</button>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80" alt="Luxury Apartment" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">Apartment</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$425,000</div>
+                        <h3>Luxury Apartment in Manhattan</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 123 Park Ave, New York, NY</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Modern House" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">House</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$3,200/mo</div>
+                        <h3>Modern Family Home</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 456 Oak St, San Francisco, CA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 2,400 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Studio Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">Apartment</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$1,800/mo</div>
+                        <h3>Contemporary Studio Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Broadway, Chicago, IL</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 1 Bed</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 1 Bath</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 750 sqft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Find an Agent Section -->
+        <section class="agents-section" id="agents">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Find the Right Agent for You</h2>
+                    <p>Our experienced agents are ready to help you find your dream property</p>
+                </div>
+                
+                <div class="agents-grid">
+                    <!-- Agent 1 -->
+                    <div class="agent-card">
+                        <div class="agent-img-container">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Agent" class="agent-img">
+                        </div>
+                        <div class="agent-content">
+                            <h3 class="agent-name">Michael Johnson</h3>
+                            <p class="agent-role">Senior Real Estate Agent</p>
+                            <p>Specializing in luxury properties and commercial real estate with over 12 years of experience.</p>
+                            
+                            <div class="agent-contact">
+                                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                                <p><i class="fas fa-envelope"></i> michael@primeproperties.com</p>
+                            </div>
+                            
+                            <div class="agent-fee">
+                                Commission: <span>5%</span> on sale price
+                            </div>
+                            
+                            <button class="btn btn-primary">Contact Agent</button>
+                            
+                            <div class="agent-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Agent 2 -->
+                    <div class="agent-card">
+                        <div class="agent-img-container">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" alt="Agent" class="agent-img">
+                        </div>
+                        <div class="agent-content">
+                            <h3 class="agent-name">Sarah Williams</h3>
+                            <p class="agent-role">Residential Property Specialist</p>
+                            <p>Expert in finding perfect family homes with a focus on neighborhood compatibility and schools.</p>
+                            
+                            <div class="agent-contact">
+                                <p><i class="fas fa-phone"></i> +1 (555) 987-6543</p>
+                                <p><i class="fas fa-envelope"></i> sarah@primeproperties.com</p>
+                            </div>
+                            
+                            <div class="agent-fee">
+                                Flat fee: <span>$8,000</span> per transaction
+                            </div>
+                            
+                            <button class="btn btn-primary">Contact Agent</button>
+                            
+                            <div class="agent-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Agent 3 -->
+                    <div class="agent-card">
+                        <div class="agent-img-container">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Agent" class="agent-img">
+                        </div>
+                        <div class="agent-content">
+                            <h3 class="agent-name">David Chen</h3>
+                            <p class="agent-role">Investment Property Advisor</p>
+                            <p>Helping investors build profitable real estate portfolios with data-driven market analysis.</p>
+                            
+                            <div class="agent-contact">
+                                <p><i class="fas fa-phone"></i> +1 (555) 456-7890</p>
+                                <p><i class="fas fa-envelope"></i> david@primeproperties.com</p>
+                            </div>
+                            
+                            <div class="agent-fee">
+                                Commission: <span>4.5%</span> on sale price
+                            </div>
+                            
+                            <button class="btn btn-primary">Contact Agent</button>
+                            
+                            <div class="agent-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Get in touch with us for any inquiries or assistance</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Let's Talk About Your Real Estate Needs</h3>
+                        <p>Our team is ready to assist you in finding your dream property or listing your current one. Fill out the form or contact us directly using the information below.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Our Location</h4>
+                                    <p>123 Real Estate Ave, New York, NY 10001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone Number</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email Address</h4>
+                                    <p>info@primeproperties.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="Your Name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="Your Email">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Your Phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" placeholder="How can we help you?"></textarea>
+                            </div>
+                            
+                            <div id="contact-response" style="display:none; margin-bottom:15px; color:var(--success); font-weight:500;"></div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Other Pages (Properties, Apartments, About) -->
+    <div id="properties-page" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Properties for Sale</h2>
+                <p>Browse our extensive collection of properties available for purchase</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProperties('all')">All Properties</button>
+                <button class="filter-btn" onclick="filterProperties('apartment')">Apartments</button>
+                <button class="filter-btn" onclick="filterProperties('house')">Houses</button>
+                <button class="filter-btn" onclick="filterProperties('commercial')">Commercial</button>
+                <button class="filter-btn" onclick="filterProperties('land')">Land</button>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Apartment 1 -->
+                <div class="property-card" data-type="apartment">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Luxury Apartment" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">Apartment</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$425,000</div>
+                        <h3>Luxury Apartment in Manhattan</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 123 Park Ave, New York, NY</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- House 1 -->
+                <div class="property-card" data-type="house">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80" alt="Modern House" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">House</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$750,000</div>
+                        <h3>Modern Family Home</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 456 Oak St, San Francisco, CA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 2,400 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Commercial 1 -->
+                <div class="property-card" data-type="commercial">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1509&q=80" alt="Office Space" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">Commercial</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$1,250,000</div>
+                        <h3>Downtown Office Space</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Business Blvd, Chicago, IL</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-building"></i> 5,000 sqft</div>
+                            <div class="property-feature"><i class="fas fa-door-open"></i> 12 Offices</div>
+                            <div class="property-feature"><i class="fas fa-conference"></i> 2 Conference Rooms</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Land 1 -->
+                <div class="property-card" data-type="land">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1501876725164-26c8c7a4f1f4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Land Property" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">Land</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$350,000</div>
+                        <h3>10-Acre Development Land</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 101 Country Rd, Austin, TX</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 10 Acres</div>
+                            <div class="property-feature"><i class="fas fa-tint"></i> Water Access</div>
+                            <div class="property-feature"><i class="fas fa-bolt"></i> Utilities Ready</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Apartment 2 -->
+                <div class="property-card" data-type="apartment">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1558&q=80" alt="Luxury Apartment" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">Apartment</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$550,000</div>
+                        <h3>Penthouse with City Views</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 222 Skyline Dr, Los Angeles, CA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 2,200 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- House 2 -->
+                <div class="property-card" data-type="house">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Suburban House" class="property-img">
+                        <div class="property-badge">For Sale</div>
+                        <div class="property-type">House</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$620,000</div>
+                        <h3>Suburban Family Home</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 333 Maple St, Seattle, WA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 5 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 3,000 sqft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apartments Page -->
+    <div id="apartments-page" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apartments for Rent</h2>
+                <p>Find your perfect apartment</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterApartments('all')">All Apartments</button>
+                <button class="filter-btn" onclick="filterApartments('studio')">Studio</button>
+                <button class="filter-btn" onclick="filterApartments('1-bedroom')">1-Bedroom</button>
+                <button class="filter-btn" onclick="filterApartments('2-bedroom')">2-Bedroom</button>
+                <button class="filter-btn" onclick="filterApartments('3-bedroom')">3-Bedroom</button>
+                <button class="filter-btn" onclick="filterApartments('luxury')">Luxury</button>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Studio Apartment -->
+                <div class="property-card" data-apartment-type="studio">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Studio Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">Studio</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$1,800/mo</div>
+                        <h3>Contemporary Studio Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Broadway, Chicago, IL</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 1 Bed</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 1 Bath</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 750 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 1-Bedroom Apartment -->
+                <div class="property-card" data-apartment-type="1-bedroom">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1558&q=80" alt="1-Bedroom Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">1-Bedroom</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$2,200/mo</div>
+                        <h3>Modern 1-Bedroom Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 456 Urban St, Boston, MA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 1 Bed</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 1 Bath</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 850 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2-Bedroom Apartment -->
+                <div class="property-card" data-apartment-type="2-bedroom">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="2-Bedroom Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">2-Bedroom</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$3,200/mo</div>
+                        <h3>Spacious 2-Bedroom Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 123 Downtown Ave, Miami, FL</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 2 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 1,200 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3-Bedroom Apartment -->
+                <div class="property-card" data-apartment-type="3-bedroom">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="3-Bedroom Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">3-Bedroom</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$4,500/mo</div>
+                        <h3>Luxury 3-Bedroom Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 High St, San Diego, CA</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Luxury Apartment -->
+                <div class="property-card" data-apartment-type="luxury">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Luxury Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">Luxury</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$6,800/mo</div>
+                        <h3>Penthouse with Panoramic Views</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 555 Sky Tower, Las Vegas, NV</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 2,500 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Another 2-Bedroom Apartment -->
+                <div class="property-card" data-apartment-type="2-bedroom">
+                    <div class="property-img-container">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="2-Bedroom Apartment" class="property-img">
+                        <div class="property-badge">For Rent</div>
+                        <div class="property-type">2-Bedroom</div>
+                        <div class="wishlist-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$2,900/mo</div>
+                        <h3>Renovated 2-Bedroom Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 321 Main St, Portland, OR</p>
+                        <div class="property-features">
+                            <div class="property-feature"><i class="fas fa-bed"></i> 2 Beds</div>
+                            <div class="property-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 1,100 sqft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="about-page" class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                 <p>Your trusted partner in real estate for over 15 years</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p>PrimeProperties was founded in 2008 with a mission to simplify the real estate process for both buyers and sellers. Over the years, we've helped thousands of clients find their dream homes and maximize their property investments.</p>
+                
+                <h3 style="margin-top: 30px;">Our Values</h3>
+                <p>We believe in transparency, integrity, and putting our clients' needs first. Our team of experienced agents is dedicated to providing personalized service and expert guidance throughout your real estate journey.</p>
+                
+                <h3 style="margin-top: 30px;">Why Choose Us?</h3>
+                <ul style="list-style-type: disc; padding-left: 20px; margin-top: 15px;">
+                    <li>Extensive property database with real-time updates</li>
+                    <li>Experienced agents with local market knowledge</li>
+                    <li>Advanced tools for property search and comparison</li>
+                    <li>Personalized service tailored to your needs</li>
+                    <li>Competitive commission rates and fees</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>PrimeProperties</h4>
+                <p>Your trusted partner in finding the perfect property. We offer the best real estate services across the country.</p>
+                
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('properties')">Properties</a></li>
+                    <li><a href="#" onclick="showPage('apartments')">Apartments</a></li>
+                    <li><a href="#agents" onclick="showPage('home')">Find an Agent</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Property Types</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('properties')">Apartments for Sale</a></li>
+                    <li><a href="#" onclick="showPage('properties')">Houses for Sale</a></li>
+                    <li><a href="#" onclick="showPage('properties')">Commercial Properties</a></li>
+                    <li><a href="#" onclick="showPage('properties')">Land</a></li>
+                    <li><a href="#" onclick="showPage('apartments')">Apartments for Rent</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Real Estate Ave, Miami, FL 33101</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@primeproperties.com</li>
+                    <li><i class="fas fa-clock"></i> Monday-Friday: 9am to 5pm</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2025 PrimeProperties. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="loginModal">&times;</span>
+            
+            <div class="modal-header">
+                <h2>Login to Your Account</h2>
+                <p>Welcome back! Please enter your details</p>
+            </div>
+            
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Your Email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your Password">
+                </div>
+                
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="google-auth">
+                    <i class="fab fa-google"></i>
+                    <span>Sign in with Google</span>
+                </div>
+                
+                <p style="text-align: center;">
+                    Don't have an account? <a href="#" id="signupLink">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="signupModal">&times;</span>
+            
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <p>Join us today! Enter your details to get started</p>
+            </div>
+            
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="Your Email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a Password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" placeholder="Confirm Your Password">
+                </div>
+                
+                <label>
+                    <input type="checkbox"> I agree to the <a href="#">Terms & Conditions</a>
+                </label>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Sign Up</button>
+                
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="google-auth">
+                    <i class="fab fa-google"></i>
+                    <span>Sign up with Google</span>
+                </div>
+                
+                <p style="text-align: center;">
+                    Already have an account? <a href="#" id="loginLink">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Bot -->
+    <div class="chat-bot-container">
+        <div class="chat-bot-btn">
+            <i class="fas fa-comment"></i>
+        </div>
+        
+        <div class="chat-bot-window">
+            <div class="chat-header">
+                <h3>PrimeProperties Assistant</h3>
+                <span class="chat-close"><i class="fas fa-times"></i></span>
+            </div>
+            
+            <div class="chat-messages">
+                <div class="message bot-message">
+                    Hi there! 👋 I'm your real estate assistant. How can I help you today?
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message here...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Property Filtering
+        function filterProperties(type) {
+            const propertyCards = document.querySelectorAll('#properties-page .property-card');
+            const filterButtons = document.querySelectorAll('#properties-page .filter-btn');
+            
+            // Update active button
+            filterButtons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(type)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Show/hide properties based on type
+            propertyCards.forEach(card => {
+                if (type === 'all' || card.getAttribute('data-type') === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Apartment Filtering
+        function filterApartments(type) {
+            const apartmentCards = document.querySelectorAll('#apartments-page .property-card');
+            const filterButtons = document.querySelectorAll('#apartments-page .filter-btn');
+            
+            // Update active button
+            filterButtons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(type)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Show/hide apartments based on type
+            apartmentCards.forEach(card => {
+                if (type === 'all' || card.getAttribute('data-apartment-type') === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Modal functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const signupLink = document.getElementById('signupLink');
+        const loginLink = document.getElementById('loginLink');
+        const closeButtons = document.querySelectorAll('.modal-close');
+        
+        function openModal(modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        loginBtn.addEventListener('click', () => openModal(loginModal));
+        signupBtn.addEventListener('click', () => openModal(signupModal));
+        signupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            openModal(signupModal);
+        });
+        loginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(signupModal);
+            openModal(loginModal);
+        });
+        
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modalId = button.getAttribute('data-modal');
+                closeModal(document.getElementById(modalId));
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeModal(loginModal);
+            if (e.target === signupModal) closeModal(signupModal);
+        });
+        
+        // Wishlist functionality
+        const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+        
+        wishlistButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.classList.toggle('active');
+                const icon = button.querySelector('i');
+                
+                if (button.classList.contains('active')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+            });
+        });
+        
+        // Form submission
+            const contactForm = document.getElementById('contactForm');
+            const contactResponse = document.getElementById('contact-response');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    contactResponse.textContent = 'Thank you for your message! We will get back to you soon.';
+                    contactResponse.style.display = 'block';
+                    contactForm.reset();
+                    setTimeout(() => {
+                        contactResponse.style.display = 'none';
+                    }, 5000);
+                });
+            }
+            
+
+        // Filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+            });
+        });
+        
+        // Chat Bot functionality
+        const chatBotBtn = document.querySelector('.chat-bot-btn');
+        const chatWindow = document.querySelector('.chat-bot-window');
+        const chatClose = document.querySelector('.chat-close');
+        const chatInput = document.querySelector('.chat-input input');
+        const chatSend = document.querySelector('.chat-input button');
+        const chatMessages = document.querySelector('.chat-messages');
+        
+        chatBotBtn.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+        });
+        
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+        
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        chatSend.addEventListener('click', () => {
+            if (chatInput.value.trim() !== '') {
+                addMessage(chatInput.value, true);
+                
+                // Simulate bot response after a short delay
+                setTimeout(() => {
+                    const responses = [
+                        "I'd be happy to help you with that!",
+                        "Let me check our property database for you.",
+                        "We have several properties that might interest you.",
+                        "One of our agents can provide more detailed information.",
+                        "Would you like me to connect you with a real estate agent?"
+                    ];
+                    
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addMessage(randomResponse);
+                }, 1000);
+                
+                chatInput.value = '';
+            }
+        });
+        
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                chatSend.click();
+            }
+        });
+    </script>
+</body>
+</html>
