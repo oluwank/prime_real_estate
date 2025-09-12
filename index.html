@@ -157,6 +157,60 @@
             cursor: pointer;
         }
         
+        /* Mobile Navigation Styles */
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: white;
+            z-index: 99;
+            padding: 20px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-nav ul {
+            flex-direction: column;
+        }
+        
+        .mobile-nav li {
+            margin: 15px 0;
+            width: 100%;
+        }
+        
+        .mobile-nav .dropdown {
+            position: static;
+            box-shadow: none;
+            padding: 10px 0 10px 20px;
+            display: none;
+        }
+        
+        .mobile-nav .dropdown.active {
+            display: block;
+        }
+        
+        .mobile-nav-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        .mobile-nav-toggle i {
+            transition: transform 0.3s;
+        }
+        
+        .mobile-nav-toggle.active i {
+            transform: rotate(180deg);
+        }
+        
         /* Hero Section */
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1973&q=80');
@@ -972,7 +1026,7 @@
                 PrimeProperties
             </a>
             
-            <nav>
+            <nav class="desktop-nav">
                 <ul>
                     <li><a href="#" onclick="showPage('home')">Home</a></li>
                     <li>
@@ -1004,9 +1058,49 @@
                 <button class="btn btn-primary" id="signupBtn">Sign Up</button>
             </div>
             
-            <div class="mobile-menu-btn">
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#" onclick="showPage('home'); closeMobileNav()">Home</a></li>
+                <li>
+                    <div class="mobile-nav-toggle" onclick="toggleMobileDropdown('properties-dropdown')">
+                        <a href="#" onclick="showPage('properties'); closeMobileNav()">Properties</a>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <ul class="dropdown" id="properties-dropdown">
+                        <li><a href="#" onclick="showPage('properties'); closeMobileNav()">Apartments for Sale</a></li>
+                        <li><a href="#" onclick="showPage('properties'); closeMobileNav()">Houses for Sale</a></li>
+                        <li><a href="#" onclick="showPage('properties'); closeMobileNav()">Commercial Properties</a></li>
+                        <li><a href="#" onclick="showPage('properties'); closeMobileNav()">Land</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <div class="mobile-nav-toggle" onclick="toggleMobileDropdown('apartments-dropdown')">
+                        <a href="#" onclick="showPage('apartments'); closeMobileNav()">Apartments</a>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <ul class="dropdown" id="apartments-dropdown">
+                        <li><a href="#" onclick="showPage('apartments'); closeMobileNav()">Studio Apartments</a></li>
+                        <li><a href="#" onclick="showPage('apartments'); closeMobileNav()">1-Bedroom Apartments</a></li>
+                        <li><a href="#" onclick="showPage('apartments'); closeMobileNav()">2-Bedroom Apartments</a></li>
+                        <li><a href="#" onclick="showPage('apartments'); closeMobileNav()">Luxury Apartments</a></li>
+                    </ul>
+                </li>
+                <li><a href="#agents" onclick="showPage('home'); closeMobileNav()">Find an Agent</a></li>
+                <li><a href="#" onclick="showPage('about'); closeMobileNav()">About</a></li>
+                <li><a href="#contact" onclick="showPage('home'); closeMobileNav()">Contact</a></li>
+                <li>
+                    <div class="auth-buttons-mobile">
+                        <button class="btn btn-outline" id="loginBtnMobile" onclick="openModal(loginModal); closeMobileNav()">Login</button>
+                        <button class="btn btn-primary" id="signupBtnMobile" onclick="openModal(signupModal); closeMobileNav()">Sign Up</button>
+                    </div>
+                </li>
+            </ul>
         </div>
     </header>
 
@@ -1091,24 +1185,24 @@
                     </div>
                     <div class="property-content">
                         <div class="property-price">$1,800/mo</div>
-                        <h3>Contemporary Studio Apartment</h3>
-                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Broadway, Chicago, IL</p>
+                        <h3>Cozy Studio Apartment</h3>
+                        <p class="property-address"><i class="fas fa-map-marker-alt"></i> 789 Elm St, Chicago, IL</p>
                         <div class="property-features">
                             <div class="property-feature"><i class="fas fa-bed"></i> 1 Bed</div>
                             <div class="property-feature"><i class="fas fa-bath"></i> 1 Bath</div>
-                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 750 sqft</div>
+                            <div class="property-feature"><i class="fas fa-ruler-combined"></i> 600 sqft</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Find an Agent Section -->
+        <!-- Agents Section -->
         <section class="agents-section" id="agents">
             <div class="container">
                 <div class="section-title">
-                    <h2>Find the Right Agent for You</h2>
-                    <p>Our experienced agents are ready to help you find your dream property</p>
+                    <h2>Our Top Agents</h2>
+                    <p>Work with our experienced real estate professionals</p>
                 </div>
                 
                 <div class="agents-grid">
@@ -1120,24 +1214,14 @@
                         <div class="agent-content">
                             <h3 class="agent-name">Michael Johnson</h3>
                             <p class="agent-role">Senior Real Estate Agent</p>
-                            <p>Specializing in luxury properties and commercial real estate with over 12 years of experience.</p>
-                            
-                            <div class="agent-contact">
-                                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
-                                <p><i class="fas fa-envelope"></i> michael@primeproperties.com</p>
-                            </div>
-                            
-                            <div class="agent-fee">
-                                Commission: <span>5%</span> on sale price
-                            </div>
-                            
-                            <button class="btn btn-primary">Contact Agent</button>
-                            
+                            <p class="agent-contact"><i class="fas fa-phone"></i> (555) 123-4567</p>
+                            <p class="agent-contact"><i class="fas fa-envelope"></i> michael@primeproperties.com</p>
+                            <div class="agent-fee">Avg. Commission: <span>5.8%</span></div>
                             <div class="agent-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                                 <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1145,29 +1229,19 @@
                     <!-- Agent 2 -->
                     <div class="agent-card">
                         <div class="agent-img-container">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" alt="Agent" class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Agent" class="agent-img">
                         </div>
                         <div class="agent-content">
                             <h3 class="agent-name">Sarah Williams</h3>
-                            <p class="agent-role">Residential Property Specialist</p>
-                            <p>Expert in finding perfect family homes with a focus on neighborhood compatibility and schools.</p>
-                            
-                            <div class="agent-contact">
-                                <p><i class="fas fa-phone"></i> +1 (555) 987-6543</p>
-                                <p><i class="fas fa-envelope"></i> sarah@primeproperties.com</p>
-                            </div>
-                            
-                            <div class="agent-fee">
-                                Flat fee: <span>$8,000</span> per transaction
-                            </div>
-                            
-                            <button class="btn btn-primary">Contact Agent</button>
-                            
+                            <p class="agent-role">Luxury Home Specialist</p>
+                            <p class="agent-contact"><i class="fas fa-phone"></i> (555) 987-6543</p>
+                            <p class="agent-contact"><i class="fas fa-envelope"></i> sarah@primeproperties.com</p>
+                            <div class="agent-fee">Avg. Commission: <span>5.5%</span></div>
                             <div class="agent-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                                 <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1175,29 +1249,19 @@
                     <!-- Agent 3 -->
                     <div class="agent-card">
                         <div class="agent-img-container">
-                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Agent" class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Agent" class="agent-img">
                         </div>
                         <div class="agent-content">
                             <h3 class="agent-name">David Chen</h3>
-                            <p class="agent-role">Investment Property Advisor</p>
-                            <p>Helping investors build profitable real estate portfolios with data-driven market analysis.</p>
-                            
-                            <div class="agent-contact">
-                                <p><i class="fas fa-phone"></i> +1 (555) 456-7890</p>
-                                <p><i class="fas fa-envelope"></i> david@primeproperties.com</p>
-                            </div>
-                            
-                            <div class="agent-fee">
-                                Commission: <span>4.5%</span> on sale price
-                            </div>
-                            
-                            <button class="btn btn-primary">Contact Agent</button>
-                            
+                            <p class="agent-role">Commercial Real Estate</p>
+                            <p class="agent-contact"><i class="fas fa-phone"></i> (555) 456-7890</p>
+                            <p class="agent-contact"><i class="fas fa-envelope"></i> david@primeproperties.com</p>
+                            <div class="agent-fee">Avg. Commission: <span>6.2%</span></div>
                             <div class="agent-social">
                                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                                 <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                                 <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1210,13 +1274,13 @@
             <div class="container">
                 <div class="section-title">
                     <h2>Contact Us</h2>
-                    <p>Get in touch with us for any inquiries or assistance</p>
+                    <p>Get in touch with our team for any inquiries</p>
                 </div>
                 
                 <div class="contact-container">
                     <div class="contact-info">
-                        <h3>Let's Talk About Your Real Estate Needs</h3>
-                        <p>Our team is ready to assist you in finding your dream property or listing your current one. Fill out the form or contact us directly using the information below.</p>
+                        <h3>Get In Touch</h3>
+                        <p>Have questions about buying, selling, or renting? Our team is here to help you with all your real estate needs.</p>
                         
                         <div class="contact-details">
                             <div class="contact-detail">
@@ -1235,7 +1299,7 @@
                                 </div>
                                 <div>
                                     <h4>Phone Number</h4>
-                                    <p>+1 (555) 123-4567</p>
+                                    <p>(555) 123-4567</p>
                                 </div>
                             </div>
                             
@@ -1252,7 +1316,7 @@
                     </div>
                     
                     <div class="contact-form">
-                        <form id="contactForm">
+                        <form>
                             <div class="form-group">
                                 <label for="name">Full Name</label>
                                 <input type="text" id="name" placeholder="Your Name">
@@ -1264,17 +1328,17 @@
                             </div>
                             
                             <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" placeholder="Your Phone">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" placeholder="Subject">
                             </div>
                             
                             <div class="form-group">
                                 <label for="message">Message</label>
-                                <textarea id="message" placeholder="How can we help you?"></textarea>
+                                <textarea id="message" placeholder="Your Message"></textarea>
                             </div>
                             
                             <div id="contact-response" style="display:none; margin-bottom:15px; color:var(--success); font-weight:500;"></div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
                         </form>
                     </div>
                 </div>
@@ -1282,12 +1346,12 @@
         </section>
     </div>
 
-    <!-- Other Pages (Properties, Apartments, About) -->
+    <!-- Other Pages (initially hidden) -->
     <div id="properties-page" class="page-content">
         <div class="container">
             <div class="section-title">
-                <h2>Properties for Sale</h2>
-                <p>Browse our extensive collection of properties available for purchase</p>
+                <h2>All Properties</h2>
+                <p>Browse our complete collection of properties</p>
             </div>
             
             <div class="filters">
@@ -1421,12 +1485,12 @@
             </div>
         </div>
     </div>
-
+    
     <!-- Apartments Page -->
     <div id="apartments-page" class="page-content">
         <div class="container">
             <div class="section-title">
-                <h2>Apartments for Rent</h2>
+                <h2>Apartments</h2>
                 <p>Find your perfect apartment</p>
             </div>
             
@@ -1562,12 +1626,13 @@
             </div>
         </div>
     </div>
-    
+
+    <!-- About Us Page -->
     <div id="about-page" class="page-content">
         <div class="container">
             <div class="section-title">
                 <h2>About Us</h2>
-                 <p>Your trusted partner in real estate for over 15 years</p>
+                <p>Learn about our company and mission</p>
             </div>
             
             <div style="max-width: 800px; margin: 0 auto;">
@@ -1587,14 +1652,13 @@
             </div>
         </div>
     </div>
-
+    
     <!-- Footer -->
     <footer>
         <div class="container footer-container">
             <div class="footer-col">
                 <h4>PrimeProperties</h4>
-                <p>Your trusted partner in finding the perfect property. We offer the best real estate services across the country.</p>
-                
+                <p>We help you find your dream home with the best real estate agents in the industry.</p>
                 <div class="social-icons">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
@@ -1641,126 +1705,116 @@
         </div>
     </footer>
 
-    <!-- Auth Modals -->
+    <!-- Login Modal -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
-            <span class="modal-close" data-modal="loginModal">&times;</span>
-            
+            <span class="modal-close" onclick="closeModal(loginModal)">&times;</span>
             <div class="modal-header">
-                <h2>Login to Your Account</h2>
-                <p>Welcome back! Please enter your details</p>
+                <h2>Login</h2>
+                <p>Welcome back! Please login to your account.</p>
             </div>
             
             <form class="auth-form">
                 <div class="form-group">
-                    <label for="login-email">Email Address</label>
-                    <input type="email" id="login-email" placeholder="Your Email">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Your Email">
                 </div>
                 
                 <div class="form-group">
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" placeholder="Your Password">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Your Password">
                 </div>
                 
                 <div class="auth-options">
                     <label>
                         <input type="checkbox"> Remember me
                     </label>
-                    <a href="#">Forgot password?</a>
+                    <a href="#">Forgot Password?</a>
                 </div>
                 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
-                
-                <div class="divider">
-                    <span>or continue with</span>
-                </div>
-                
-                <div class="google-auth">
-                    <i class="fab fa-google"></i>
-                    <span>Sign in with Google</span>
-                </div>
-                
-                <p style="text-align: center;">
-                    Don't have an account? <a href="#" id="signupLink">Sign up</a>
-                </p>
             </form>
+            
+            <div class="divider"><span>Or login with</span></div>
+            
+            <div class="google-auth">
+                <i class="fab fa-google"></i>
+                <span>Login with Google</span>
+            </div>
+            
+            <p style="text-align: center;">Don't have an account? <a href="#" onclick="closeModal(loginModal); openModal(signupModal)" style="color: var(--primary);">Sign Up</a></p>
         </div>
     </div>
     
     <!-- Signup Modal -->
     <div class="modal" id="signupModal">
         <div class="modal-content">
-            <span class="modal-close" data-modal="signupModal">&times;</span>
-            
+            <span class="modal-close" onclick="closeModal(signupModal)">&times;</span>
             <div class="modal-header">
-                <h2>Create an Account</h2>
-                <p>Join us today! Enter your details to get started</p>
+                <h2>Create Account</h2>
+                <p>Join thousands of satisfied customers today.</p>
             </div>
             
             <form class="auth-form">
                 <div class="form-group">
-                    <label for="signup-name">Full Name</label>
-                    <input type="text" id="signup-name" placeholder="Your Name">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Your Name">
                 </div>
                 
                 <div class="form-group">
-                    <label for="signup-email">Email Address</label>
-                    <input type="email" id="signup-email" placeholder="Your Email">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Your Email">
                 </div>
                 
                 <div class="form-group">
-                    <label for="signup-password">Password</label>
-                    <input type="password" id="signup-password" placeholder="Create a Password">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create Password">
                 </div>
                 
                 <div class="form-group">
-                    <label for="signup-confirm">Confirm Password</label>
-                    <input type="password" id="signup-confirm" placeholder="Confirm Your Password">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password">
                 </div>
                 
                 <label>
                     <input type="checkbox"> I agree to the <a href="#">Terms & Conditions</a>
                 </label>
                 
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Sign Up</button>
-                
-                <div class="divider">
-                    <span>or continue with</span>
-                </div>
-                
-                <div class="google-auth">
-                    <i class="fab fa-google"></i>
-                    <span>Sign up with Google</span>
-                </div>
-                
-                <p style="text-align: center;">
-                    Already have an account? <a href="#" id="loginLink">Login</a>
-                </p>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Create Account</button>
             </form>
+            
+            <div class="divider"><span>Or sign up with</span></div>
+            
+            <div class="google-auth">
+                <i class="fab fa-google"></i>
+                <span>Sign up with Google</span>
+            </div>
+            
+            <p style="text-align: center;">Already have an account? <a href="#" onclick="closeModal(signupModal); openModal(loginModal)" style="color: var(--primary);">Login</a></p>
         </div>
     </div>
 
     <!-- Chat Bot -->
     <div class="chat-bot-container">
-        <div class="chat-bot-btn">
+        <div class="chat-bot-btn" id="chatBotBtn">
             <i class="fas fa-comment"></i>
         </div>
         
-        <div class="chat-bot-window">
+        <div class="chat-bot-window" id="chatBotWindow">
             <div class="chat-header">
-                <h3>PrimeProperties Assistant</h3>
-                <span class="chat-close"><i class="fas fa-times"></i></span>
+                <h3>PrimeProperties Support</h3>
+                <span class="chat-close" id="chatClose">&times;</span>
             </div>
             
-            <div class="chat-messages">
+            <div class="chat-messages" id="chatMessages">
                 <div class="message bot-message">
-                    Hi there! 👋 I'm your real estate assistant. How can I help you today?
+                    Hi there! 👋 How can I help you with your real estate needs today?
                 </div>
             </div>
             
             <div class="chat-input">
-                <input type="text" placeholder="Type your message here...">
-                <button><i class="fas fa-paper-plane"></i></button>
+                <input type="text" placeholder="Type your message..." id="chatInput">
+                <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
             </div>
         </div>
     </div>
@@ -1828,14 +1882,57 @@
             });
         }
         
-        // Modal functionality
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
         const loginBtn = document.getElementById('loginBtn');
         const signupBtn = document.getElementById('signupBtn');
         const loginModal = document.getElementById('loginModal');
         const signupModal = document.getElementById('signupModal');
-        const signupLink = document.getElementById('signupLink');
-        const loginLink = document.getElementById('loginLink');
-        const closeButtons = document.querySelectorAll('.modal-close');
+        const chatBotBtn = document.getElementById('chatBotBtn');
+        const chatBotWindow = document.getElementById('chatBotWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        // Toggle Mobile Navigation
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile nav when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target) && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+        
+        function closeMobileNav() {
+            mobileNav.classList.remove('active');
+            mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            
+            // Close all dropdowns
+            document.querySelectorAll('.mobile-nav .dropdown').forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+        
+        // Toggle mobile dropdowns
+        function toggleMobileDropdown(id) {
+            const dropdown = document.getElementById(id);
+            dropdown.classList.toggle('active');
+            
+            const toggle = dropdown.previousElementSibling;
+            toggle.classList.toggle('active');
+        }
+        
+        // Open Modals
+        loginBtn.addEventListener('click', () => openModal(loginModal));
+        signupBtn.addEventListener('click', () => openModal(signupModal));
         
         function openModal(modal) {
             modal.classList.add('active');
@@ -1847,51 +1944,96 @@
             document.body.style.overflow = 'auto';
         }
         
-        loginBtn.addEventListener('click', () => openModal(loginModal));
-        signupBtn.addEventListener('click', () => openModal(signupModal));
-        signupLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            closeModal(loginModal);
-            openModal(signupModal);
-        });
-        loginLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            closeModal(signupModal);
-            openModal(loginModal);
-        });
-        
-        closeButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const modalId = button.getAttribute('data-modal');
-                closeModal(document.getElementById(modalId));
-            });
-        });
-        
         // Close modal when clicking outside
         window.addEventListener('click', (e) => {
-            if (e.target === loginModal) closeModal(loginModal);
-            if (e.target === signupModal) closeModal(signupModal);
+            if (e.target === loginModal) {
+                closeModal(loginModal);
+            }
+            if (e.target === signupModal) {
+                closeModal(signupModal);
+            }
         });
         
-        // Wishlist functionality
-        const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+        // Chat Bot Functionality
+        chatBotBtn.addEventListener('click', () => {
+            chatBotWindow.classList.toggle('active');
+        });
         
-        wishlistButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                button.classList.toggle('active');
-                const icon = button.querySelector('i');
+        chatClose.addEventListener('click', () => {
+            chatBotWindow.classList.remove('active');
+        });
+        
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                addMessage(message, 'user');
+                chatInput.value = '';
                 
-                if (button.classList.contains('active')) {
-                    icon.classList.remove('far');
-                    icon.classList.add('fas');
-                } else {
-                    icon.classList.remove('fas');
-                    icon.classList.add('far');
-                }
+                // Simulate bot response after a short delay
+                setTimeout(() => {
+                    let botResponse = "I'm just a chat bot. For real assistance, please contact our support team at support@primeproperties.com";
+                    
+                    if (message.toLowerCase().includes('apartment') || message.toLowerCase().includes('property')) {
+                        botResponse = "We have a wide selection of apartments and properties available. Would you like to browse our listings?";
+                    } else if (message.toLowerCase().includes('budget')) {
+                        botResponse = 'I can help you find properties within your budget. What is your price range?';
+                    } else if (message.toLowerCase().includes('location') || message.toLowerCase().includes('area')) {
+                        botResponse = 'Which area or neighborhood are you interested in?';
+                    } else if (message.toLowerCase().includes('agent')) {
+                        botResponse = "We can connect you with one of our expert agents. Please call (555) 123-4567 or email agents@primeproperties.com";
+                    } else if (message.toLowerCase().includes('hello') || message.toLowerCase().includes('hi')) {
+                        botResponse = "Hello! How can I assist you with your real estate needs today?";
+                    }
+                    
+                    
+                    addMessage(botResponse, 'bot');
+                }, 1000);
+            }
+        }
+        
+        function addMessage(text, type) {
+            const messageEl = document.createElement('div');
+            messageEl.classList.add('message');
+            messageEl.classList.add(type === 'user' ? 'user-message' : 'bot-message');
+            messageEl.textContent = text;
+            
+            chatMessages.appendChild(messageEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Show different pages
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Toggle wishlist buttons
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('active');
+                btn.querySelector('i').classList.toggle('far');
+                btn.querySelector('i').classList.toggle('fas');
             });
         });
-        
-        // Form submission
+
+         // Form submission
             const contactForm = document.getElementById('contactForm');
             const contactResponse = document.getElementById('contact-response');
             if (contactForm) {
@@ -1905,73 +2047,18 @@
                     }, 5000);
                 });
             }
-            
-
-        // Filter buttons
-        const filterButtons = document.querySelectorAll('.filter-btn');
         
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                
-                // Add active class to clicked button
-                button.classList.add('active');
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                btn.classList.add('active');
             });
         });
         
-        // Chat Bot functionality
-        const chatBotBtn = document.querySelector('.chat-bot-btn');
-        const chatWindow = document.querySelector('.chat-bot-window');
-        const chatClose = document.querySelector('.chat-close');
-        const chatInput = document.querySelector('.chat-input input');
-        const chatSend = document.querySelector('.chat-input button');
-        const chatMessages = document.querySelector('.chat-messages');
-        
-        chatBotBtn.addEventListener('click', () => {
-            chatWindow.classList.toggle('active');
-        });
-        
-        chatClose.addEventListener('click', () => {
-            chatWindow.classList.remove('active');
-        });
-        
-        function addMessage(text, isUser = false) {
-            const messageDiv = document.createElement('div');
-            messageDiv.classList.add('message');
-            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
-            messageDiv.textContent = text;
-            
-            chatMessages.appendChild(messageDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-        
-        chatSend.addEventListener('click', () => {
-            if (chatInput.value.trim() !== '') {
-                addMessage(chatInput.value, true);
-                
-                // Simulate bot response after a short delay
-                setTimeout(() => {
-                    const responses = [
-                        "I'd be happy to help you with that!",
-                        "Let me check our property database for you.",
-                        "We have several properties that might interest you.",
-                        "One of our agents can provide more detailed information.",
-                        "Would you like me to connect you with a real estate agent?"
-                    ];
-                    
-                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-                    addMessage(randomResponse);
-                }, 1000);
-                
-                chatInput.value = '';
-            }
-        });
-        
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                chatSend.click();
-            }
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add some sample properties to wishlist if needed
         });
     </script>
 </body>
